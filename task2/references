@@ -1,18 +1,36 @@
-{  
-    "referenceGuide" : "Cite all the reference sources in the required format. Proper citations will help you avoid unnecessary trouble. Read JSON grammar from Internet if needed.",
-    "websites":[  
-        {  
-            "title":"<title of the page>",
-            "url":"<url>",
-            "code":"<in which code you use the snippet or the idea>",
-            "description":"<additional information you find it necessary to provide>"
+{
+    "referenceGuide": "Cite all reference sources in this format.",
+    "websites": [
+        {
+            "title": "Dockerfile reference",
+            "url": "https://docs.docker.com/reference/dockerfile/",
+            "code": "task2/profile-service-embedded-db/docker/Dockerfile",
+            "description": "Used for Dockerfile syntax and runtime instructions (FROM, COPY, RUN, EXPOSE, CMD)."
+        },
+        {
+            "title": "Maven Docker image",
+            "url": "https://hub.docker.com/_/maven",
+            "code": "task2/profile-service-embedded-db/docker/Dockerfile",
+            "description": "Used to select the maven:3.8.4-jdk-8-slim base image for in-container Maven build."
+        },
+        {
+            "title": "Kubernetes Deployment",
+            "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+            "code": "task2/profile-service-embedded-db/k8s/deployment.yaml",
+            "description": "Used to structure deployment fields, selectors, template labels, and replicas."
+        },
+        {
+            "title": "Kubernetes Service",
+            "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+            "code": "task2/profile-service-embedded-db/k8s/service.yaml",
+            "description": "Used to configure LoadBalancer service and map port 80 to targetPort 8080."
+        },
+        {
+            "title": "Deploying container images from Artifact Registry to GKE",
+            "url": "https://cloud.google.com/artifact-registry/docs/integrate-gke",
+            "code": "Task 2 command checklist",
+            "description": "Used for GAR and GKE deployment flow commands and image URL format."
         }
     ],
-    "collaborators":[
-        {
-            "submissionUsername":"<collaborator submissionUsername>",
-            "collaborationType":"<I helped X, X helped me, or we helped each other>",
-            "description":"<describe the idea you shared>"
-        }
-    ]
+    "collaborators": []
 }

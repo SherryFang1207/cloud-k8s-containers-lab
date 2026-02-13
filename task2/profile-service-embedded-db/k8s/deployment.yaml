@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-profile-deployment
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: spring-profile
+  template:
+    metadata:
+      labels:
+        app: spring-profile
+    spec:
+      containers:
+        - name: spring-profile-container
+          image: us-east1-docker.pkg.dev/gcp-docker-kubernetes-487305/profile-service-repo/profile-service:v1
+          ports:
+            - containerPort: 8080
