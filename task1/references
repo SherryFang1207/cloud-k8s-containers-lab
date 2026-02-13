@@ -1,18 +1,24 @@
-{  
-    "referenceGuide" : "Cite all the reference sources in the required format. Proper citations will help you avoid unnecessary trouble. Read JSON grammar from Internet if needed.",
-    "websites":[  
-        {  
-            "title":"<title of the page>",
-            "url":"<url>",
-            "code":"<in which code you use the snippet or the idea>",
-            "description":"<additional information you find it necessary to provide>"
+{
+    "referenceGuide": "Cite all reference sources in this format.",
+    "websites": [
+        {
+            "title": "Dockerfile reference",
+            "url": "https://docs.docker.com/reference/dockerfile/",
+            "code": "profile-service-embedded-db/docker/Dockerfile",
+            "description": "Used for Dockerfile instruction syntax and behavior (FROM, COPY, RUN, EXPOSE, CMD)."
+        },
+        {
+            "title": "Maven Docker image (3.8.4-jdk-8-slim)",
+            "url": "https://hub.docker.com/_/maven",
+            "code": "profile-service-embedded-db/docker/Dockerfile",
+            "description": "Used to select the required base image tag and confirm Maven build tooling availability."
+        },
+        {
+            "title": "Spring Boot Maven Plugin - Packaging Executable Archives",
+            "url": "https://docs.spring.io/spring-boot/docs/current/maven-plugin/reference/htmlsingle/",
+            "code": "profile-service-embedded-db/docker/Dockerfile",
+            "description": "Used to ensure the Maven package step produces a runnable Spring Boot jar."
         }
     ],
-    "collaborators":[
-        {
-            "submissionUsername":"<collaborator submissionUsername>",
-            "collaborationType":"<I helped X, X helped me, or we helped each other>",
-            "description":"<describe the idea you shared>"
-        }
-    ]
+    "collaborators": []
 }
