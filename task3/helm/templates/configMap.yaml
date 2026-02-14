@@ -3,5 +3,6 @@ kind: ConfigMap
 metadata:
   name: spring-profile-config
 data:
-  MYSQL_DB_HOST: 'mysql-profile.default.svc.cluster.local'
-  MYSQL_DB_PORT: '3306'
+  MYSQL_DB_HOST: {{ .Values.profile.mysql.host | quote }}
+  MYSQL_DB_PORT: {{ .Values.profile.mysql.port | quote }}
+  MYSQL_DB_NAME: {{ .Values.profile.mysql.database | quote }}
