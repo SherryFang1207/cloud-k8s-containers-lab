@@ -1,17 +1,80 @@
 weCloud:
   imageRegistry:
-    gcp: # TODO: Specify your GCP Artifact Registry
+    gcp: "us-east1-docker.pkg.dev/gcp-docker-kubernetes-487305"
 
+# ============================================================
+# Profile Service
+# ============================================================
 profile:
-  # TODO: Specify values used in profile service manifests
+  releaseName: "profile"
+  replicaCount: 3
+  repository: "profile-service-repo"
+  image: "profile-service"
+  tag: "task3-20260214-194416"
+  imagePullPolicy: "IfNotPresent"
+  service:
+    type: "NodePort"
+    port: 80
+    targetPort: 8080
+  mysql:
+    host: "mysql-profile"
+    # Matches the already-deployed mysql-profile release credentials
+    user: "profileuser"
+    password: "UserPassword123"
+    database: "test"
+    port: "3306"
 
+# ============================================================
+# Chat Service (group-chat-service)
+# ============================================================
 chat:
-  # TODO: Specify values used in chat service manifests
-  profileEndpoints: "spring-profile-service.default.svc.cluster.local" # This value should be used in configMap-chat.yaml
+  releaseName: "chat"
+  replicaCount: 3
+  repository: "profile-service-repo"
+  image: "chat-service-repo/chat-service"
+  tag: "latest"
+  imagePullPolicy: "IfNotPresent"
+  # This value should be used in configMap-chat.yaml
+  profileEndpoints: "spring-profile-service.default.svc.cluster.local"
+  service:
+    type: "NodePort"
+    port: 80
+    targetPort: 8080
+  mysql:
+    host: "mysql-chat"
+    user: "chatuser"
+    password: "ChatPassword123"
+    port: "3306"
 
-
+# ============================================================
+# Login Service
+# ============================================================
 login:
-  # TODO: Specify values used in login service manifests
+  releaseName: "login"
+  replicaCount: 3
+  repository: "profile-service-repo"
+  image: "login-service-repo/login-service"
+  tag: "latest"
+  imagePullPolicy: "IfNotPresent"
+  service:
+    type: "NodePort"
+    port: 80
+    targetPort: 8080
+  mysql:
+    host: "mysql-login"
+    user: "loginuser"
+    password: "LoginPassword123"
+    port: "3306"
+
+# ============================================================
+# Ingress
+# ============================================================
+ingress:
+  # TODO: After deploying, find the NGINX ingress controller external IP:
+  #   kubectl get services -n ingress-nginx
+  # Then upgrade the release with the actual IP:
+  #   helm upgrade wecloud ./helm --set ingress.externalIp=<EXTERNAL_IP>
+  externalIp: "PENDING_EXTERNAL_IP"
 
 # Below are the values used in the redis service
 # DO NOT MODIFY

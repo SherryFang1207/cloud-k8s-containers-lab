@@ -1,18 +1,72 @@
-{  
-    "referenceGuide" : "Cite all the reference sources in the required format. Proper citations will help you avoid unnecessary trouble. Read JSON grammar from Internet if needed.",
-    "websites":[  
-        {  
-            "title":"<title of the page>",
-            "url":"<url>",
-            "code":"<in which code you use the snippet or the idea>",
-            "description":"<additional information you find it necessary to provide>"
+{
+    "referenceGuide": "Cite all reference sources in this format.",
+    "websites": [
+        {
+            "title": "Dockerfile reference",
+            "url": "https://docs.docker.com/reference/dockerfile/",
+            "code": "task4/group-chat-service/docker/Dockerfile, task4/login-service/docker/Dockerfile",
+            "description": "Used for Dockerfile syntax and runtime instructions (FROM, COPY, RUN, EXPOSE, CMD)."
+        },
+        {
+            "title": "Maven Docker image",
+            "url": "https://hub.docker.com/_/maven",
+            "code": "task4/group-chat-service/docker/Dockerfile, task4/login-service/docker/Dockerfile",
+            "description": "Used to select the maven:3.8.4-jdk-8-slim base image for in-container Maven builds."
+        },
+        {
+            "title": "Helm Values Files",
+            "url": "https://helm.sh/docs/chart_template_guide/values_files/",
+            "code": "task4/helm/values.yaml",
+            "description": "Used to define and organize configurable chart values for all three microservices."
+        },
+        {
+            "title": "Helm Functions and Pipelines",
+            "url": "https://helm.sh/docs/chart_template_guide/functions_and_pipelines/",
+            "code": "task4/helm/templates/*.yaml",
+            "description": "Used for template expressions such as b64enc, quote, and value rendering in Helm templates."
+        },
+        {
+            "title": "Kubernetes Deployment",
+            "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+            "code": "task4/helm/templates/deployment-profile.yaml, deployment-chat.yaml, deployment-login.yaml",
+            "description": "Used for deployment structure, replicas, labels, selectors, and pod template fields."
+        },
+        {
+            "title": "Kubernetes Service",
+            "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+            "code": "task4/helm/templates/service-profile.yaml, service-chat.yaml, service-login.yaml",
+            "description": "Used to define NodePort services mapping port 80 to targetPort 8080."
+        },
+        {
+            "title": "Kubernetes ConfigMap",
+            "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+            "code": "task4/helm/templates/configMap-profile.yaml, configMap-chat.yaml, configMap-login.yaml",
+            "description": "Used to structure ConfigMap resources for non-sensitive configuration like MySQL host/port."
+        },
+        {
+            "title": "Kubernetes Secret",
+            "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+            "code": "task4/helm/templates/secret-profile.yaml, secret-chat.yaml, secret-login.yaml",
+            "description": "Used to define Secret resources for sensitive values like MySQL credentials."
+        },
+        {
+            "title": "Kubernetes Ingress",
+            "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/",
+            "code": "task4/Ingress/ingress.yaml",
+            "description": "Used to configure path-based routing (/profile, /chat, /login) to backend services via NGINX."
+        },
+        {
+            "title": "Deploying container images from Artifact Registry to GKE",
+            "url": "https://cloud.google.com/artifact-registry/docs/integrate-gke",
+            "code": "Task 4 command checklist",
+            "description": "Used for GAR and GKE deployment flow commands and image URL format."
+        },
+        {
+            "title": "NGINX Ingress Controller",
+            "url": "https://kubernetes.github.io/ingress-nginx/",
+            "code": "Task 4 ingress controller setup",
+            "description": "Used to install and configure the NGINX ingress controller for path-based routing."
         }
     ],
-    "collaborators":[
-        {
-            "submissionUsername":"<collaborator submissionUsername>",
-            "collaborationType":"<I helped X, X helped me, or we helped each other>",
-            "description":"<describe the idea you shared>"
-        }
-    ]
+    "collaborators": []
 }

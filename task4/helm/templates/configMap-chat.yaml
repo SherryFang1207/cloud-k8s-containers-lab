@@ -11,8 +11,6 @@ data:
   # You can list multiple endpoints by connecting them with a comma
   # e.g. 'endpoint1,endpoint2'
   LIST_OF_PROFILE_ENDPOINTS: "{{ .Values.chat.profileEndpoints }}"
-  # TODO: Specify the values to match the variables that you used
-  #       to install the MySQL service
-  # Note: You need to reference the values from the values.yaml file
-  MYSQL_DB_HOST: ""
-  MYSQL_DB_PORT: ""
+  # MySQL connection info (host = mysql-chat service name)
+  MYSQL_DB_HOST: {{ .Values.chat.mysql.host | quote }}
+  MYSQL_DB_PORT: {{ .Values.chat.mysql.port | quote }}

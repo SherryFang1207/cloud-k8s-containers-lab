@@ -1,1 +1,34 @@
-# TODO: Implement the deployment configuration for the login service
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spring-login-deployment
+spec:
+  replicas: {{ .Values.login.replicaCount }}
+  selector:
+    matchLabels:
+      app: spring-login
+  template:
+    metadata:
+      labels:
+        app: spring-login
+    spec:
+      containers:
+        - name: spring-login-container
+          image: "{{ .Values.weCloud.imageRegistry.gcp }}/{{ .Values.login.repository }}/{{ .Values.login.image }}:{{ .Values.login.tag }}"
+          imagePullPolicy: {{ .Values.login.imagePullPolicy }}
+          ports:
+            - containerPort: {{ .Values.login.service.targetPort }}
+          envFrom:
+            - configMapRef:
+                name: spring-login-config
+          env:
+            - name: MYSQL_DB_USER
+              valueFrom:
+                secretKeyRef:
+                  name: login-secret
+                  key: mysql-username
+            - name: MYSQL_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: login-secret
+                  key: mysql-password
