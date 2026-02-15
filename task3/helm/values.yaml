@@ -1,13 +1,13 @@
 weCloud:
   imageRegistry:
-    gcp: "us-east1-docker.pkg.dev/PROJECT_ID"
+    gcp: "us-east1-docker.pkg.dev/gcp-docker-kubernetes-487305"
 
 profile:
   releaseName: "profile"
   replicaCount: 3
   repository: "profile-service-repo"
   image: "profile-service"
-  tag: "v1"
+  tag: "task3-20260214-194416"
   imagePullPolicy: "IfNotPresent"
   service:
     type: "LoadBalancer"

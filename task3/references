@@ -1,9 +1,60 @@
-https://docs.spring.io/spring-boot/docs/2.0.5.RELEASE/reference/htmlsingle/#boot-features-external-config
-https://docs.spring.io/spring-boot/docs/2.0.5.RELEASE/reference/htmlsingle/#howto-data-access-configure-a-datasource
-https://dev.mysql.com/doc/connector-j/8.0/en/
-https://helm.sh/docs/chart_template_guide/values_files/
-https://helm.sh/docs/chart_template_guide/functions_and_pipelines/
-https://kubernetes.io/docs/concepts/configuration/configmap/
-https://kubernetes.io/docs/concepts/configuration/secret/
-https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
-https://kubernetes.io/docs/concepts/services-networking/service/
+{
+    "referenceGuide": "Cite all reference sources in this format.",
+    "websites": [
+        {
+            "title": "Spring Boot Externalized Configuration",
+            "url": "https://docs.spring.io/spring-boot/docs/2.0.5.RELEASE/reference/htmlsingle/#boot-features-external-config",
+            "code": "task3/profile-service/src/main/resources/application.properties",
+            "description": "Used for external configuration patterns and property management in Spring Boot."
+        },
+        {
+            "title": "Spring Boot Configure a DataSource",
+            "url": "https://docs.spring.io/spring-boot/docs/2.0.5.RELEASE/reference/htmlsingle/#howto-data-access-configure-a-datasource",
+            "code": "task3/profile-service/src/main/resources/application.properties",
+            "description": "Used to configure datasource properties for MySQL connection in the application."
+        },
+        {
+            "title": "MySQL Connector/J Developer Guide",
+            "url": "https://dev.mysql.com/doc/connector-j/8.0/en/",
+            "code": "task3/profile-service/pom.xml",
+            "description": "Used as reference for JDBC driver usage and MySQL connector behavior."
+        },
+        {
+            "title": "Helm Values Files",
+            "url": "https://helm.sh/docs/chart_template_guide/values_files/",
+            "code": "task3/helm/values.yaml",
+            "description": "Used to define and organize configurable chart values."
+        },
+        {
+            "title": "Helm Functions and Pipelines",
+            "url": "https://helm.sh/docs/chart_template_guide/functions_and_pipelines/",
+            "code": "task3/helm/templates/*.yaml",
+            "description": "Used for template expressions, defaulting, and value rendering in Helm templates."
+        },
+        {
+            "title": "Kubernetes ConfigMap",
+            "url": "https://kubernetes.io/docs/concepts/configuration/configmap/",
+            "code": "task3/helm/templates/configMap.yaml",
+            "description": "Used to structure ConfigMap resources for non-sensitive configuration."
+        },
+        {
+            "title": "Kubernetes Secret",
+            "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+            "code": "task3/helm/templates/secret.yaml",
+            "description": "Used to define Secret resources for sensitive configuration values."
+        },
+        {
+            "title": "Kubernetes Deployment",
+            "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+            "code": "task3/helm/templates/deployment.yaml",
+            "description": "Used for deployment structure, labels, selectors, and pod template fields."
+        },
+        {
+            "title": "Kubernetes Service",
+            "url": "https://kubernetes.io/docs/concepts/services-networking/service/",
+            "code": "task3/helm/templates/service.yaml",
+            "description": "Used to define Service configuration and port mapping for the application."
+        }
+    ],
+    "collaborators": []
+}
